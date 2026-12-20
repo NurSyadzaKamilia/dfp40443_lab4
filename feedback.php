@@ -25,3 +25,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
  $success = $errors === [];
 }
 ?>
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+   <meta charset="UTF-8">
+   <title>Maklum Balas</title>
+</head>
+<body>
+<h1>Maklum Balas Kursus</h1>
+<?php if ($success): ?>
+   <p>Terima kasih, <?= escape($name) ?>. Penilaian anda: <?= $rating ?>.</p>
+<?php else: ?>
+  <?php foreach ($errors as $error): ?>
+  <p style="color: red"><?= escape($error) ?></p>
+  <?php endforeach; ?>
+  <form method="post">
+      <input type="hidden" name="token" value="<?= csrfToken() ?>">
+      <p>Nama: <input name="name" value="<?= escape($name) ?>"></p>
+      <p>Penilaian (1–5):
+         <input name="rating" value="<?= escape((string) $rating) ?>"></p>
+      <p>Berapakah <?= newCaptcha() ?>? <input name="captcha"></p>
+      <button type="submit">Hantar</button>
+  </form>
+  
+<?php endif; ?>
+</body>
+</html>
